@@ -1427,7 +1427,7 @@
         return;
       }
 
-      const ref = fb.doc(fb.db, FIRESTORE_COLLECTION, FIRESTORE_DOC_ID);
+      const ref = fb.doc(fb.db, FIRESTORE_COLLECTION, currentUser.uid);
       try {
         if (overwrite) {
           await fb.setDoc(ref, {
@@ -1668,7 +1668,7 @@
           el.authBanner.classList.remove("show");
           setSyncStatus("live", "Sincronizando...");
 
-          const ref = fb.doc(fb.db, FIRESTORE_COLLECTION, FIRESTORE_DOC_ID);
+          const ref = fb.doc(fb.db, FIRESTORE_COLLECTION, currentUser.uid);
           unsubscribeSnapshot = fb.onSnapshot(
             ref,
             (snap) => {
