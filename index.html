@@ -1,0 +1,1830 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#09090b" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Reto 10M" />
+  <title>Reto 10 Millones</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2309090b'/%3E%3Crect x='8' y='8' width='48' height='48' rx='12' fill='%2310b981' fill-opacity='0.18' stroke='%2310b981' stroke-width='3'/%3E%3Cpath d='M21 33l8 8 15-17' fill='none' stroke='%2310b981' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #09090b;
+      --surface: #121216;
+      --surface-elevated: #1a1a21;
+      --border: #27272f;
+      --border-hover: #3f3f4d;
+      --text: #f4f4f5;
+      --muted: #9898a6;
+      --accent: #10b981;
+      --accent-hover: #059669;
+      --accent-bg: rgba(16, 185, 129, 0.16);
+      --accent-border: rgba(16, 185, 129, 0.55);
+      --amber: #f59e0b;
+      --amber-bg: rgba(245, 158, 11, 0.16);
+      --amber-border: rgba(245, 158, 11, 0.72);
+      --danger: #ef4444;
+      --danger-bg: rgba(239, 68, 68, 0.14);
+      --radius: 14px;
+      --radius-sm: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 14px;
+      line-height: 1.45;
+      min-height: 100dvh;
+    }
+
+    button, input {
+      font: inherit;
+      color: inherit;
+    }
+
+    .app {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 18px 14px 96px;
+    }
+
+    @media (min-width: 768px) {
+      .app {
+        padding: 28px 24px 80px;
+      }
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .brand p {
+      margin: 3px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .sync-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--muted);
+    }
+
+    .dot.live {
+      background: var(--accent);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+    }
+
+    .dot.local {
+      background: var(--amber);
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.2);
+    }
+
+    .dot.error {
+      background: var(--danger);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--surface-elevated);
+      border-color: var(--border-hover);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #04130d;
+      font-weight: 600;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn-amber {
+      background: var(--amber);
+      border-color: var(--amber);
+      color: #171002;
+      font-weight: 600;
+    }
+
+    .btn-danger {
+      background: var(--danger-bg);
+      border-color: rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 12px;
+    }
+
+    /* Notice banners */
+    .banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 16px;
+      font-size: 13px;
+      flex-wrap: wrap;
+    }
+
+    .banner.show {
+      display: flex;
+    }
+
+    .banner-local {
+      background: var(--amber-bg);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: #fde68a;
+    }
+
+    .banner-auth {
+      background: var(--surface);
+      border: 1px solid var(--border-hover);
+      color: var(--text);
+    }
+
+    .banner-error {
+      background: var(--danger-bg);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #fecaca;
+    }
+
+    /* KPI cards */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    @media (min-width: 768px) {
+      .stats {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+      }
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+    }
+
+    .stat-label {
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 4px;
+    }
+
+    .stat-value {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-value.accent {
+      color: var(--accent);
+    }
+
+    .stat-sub {
+      color: var(--muted);
+      font-size: 11px;
+      margin-top: 3px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    @media (min-width: 768px) {
+      .stat-value {
+        font-size: 22px;
+      }
+    }
+
+    /* Progress bar */
+    .progress-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    .progress-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 13px;
+    }
+
+    .progress-pct {
+      font-weight: 700;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .progress-track {
+      height: 10px;
+      background: #1f1f27;
+      border-radius: 999px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #059669, #34d399);
+      border-radius: 999px;
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .milestones {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 6px;
+      font-size: 11px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Calculator */
+    .calc-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    .calc-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .input-group {
+      position: relative;
+      flex: 1 1 190px;
+    }
+
+    .input-prefix {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      font-weight: 600;
+      pointer-events: none;
+    }
+
+    .input {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .input:focus {
+      border-color: var(--accent);
+    }
+
+    .input-money {
+      padding-left: 26px;
+    }
+
+    .chips {
+      display: flex;
+      gap: 6px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--muted);
+      font-size: 12px;
+      cursor: pointer;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .chip:hover {
+      color: var(--text);
+      border-color: var(--border-hover);
+    }
+
+    .suggestion-box {
+      display: none;
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      background: var(--amber-bg);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      gap: 10px;
+      flex-direction: column;
+    }
+
+    .suggestion-box.show {
+      display: flex;
+    }
+
+    .suggestion-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .suggestion-title {
+      font-weight: 600;
+      color: #fde68a;
+    }
+
+    .suggestion-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .suggestion-tag {
+      background: rgba(9, 9, 11, 0.55);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: #fef3c7;
+      padding: 3px 9px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .suggestion-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .note-input {
+      flex: 1 1 170px;
+      padding: 7px 10px;
+      font-size: 12px;
+    }
+
+    /* Toolbar */
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .toolbar-left, .toolbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Matrix Grid */
+    .matrix {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    @media (min-width: 768px) {
+      .matrix {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 16px;
+        gap: 8px;
+      }
+    }
+
+    .matrix-row {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .row-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .row-label {
+      font-weight: 700;
+      font-size: 14px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .row-count {
+      font-size: 12px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .row-count.done {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .cells-wrap {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+
+    @media (min-width: 768px) {
+      .matrix-row {
+        background: transparent;
+        border: none;
+        border-radius: 0;
+        padding: 0;
+        display: grid;
+        grid-template-columns: 92px 1fr 56px;
+        gap: 10px;
+        align-items: center;
+      }
+
+      .row-meta {
+        display: contents;
+      }
+
+      .row-label {
+        order: 1;
+        text-align: right;
+        font-size: 13px;
+        color: var(--muted);
+        padding-right: 4px;
+      }
+
+      .cells-wrap {
+        order: 2;
+        grid-template-columns: repeat(10, 1fr);
+        gap: 6px;
+      }
+
+      .row-count {
+        order: 3;
+        text-align: left;
+      }
+    }
+
+    .cell-btn {
+      height: 44px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: #d4d4d8;
+      font-size: 12px;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 0 4px;
+      transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease, transform 0.08s ease;
+      position: relative;
+    }
+
+    @media (min-width: 768px) {
+      .cell-btn {
+        height: 40px;
+        background: #0d0d11;
+      }
+    }
+
+    .cell-btn:hover:not(:disabled) {
+      border-color: var(--border-hover);
+      background: var(--surface-elevated);
+      color: var(--text);
+    }
+
+    .cell-btn:active:not(:disabled) {
+      transform: scale(0.95);
+    }
+
+    .cell-btn.checked {
+      background: var(--accent-bg);
+      border-color: var(--accent-border);
+      color: #6ee7b7;
+      font-weight: 600;
+    }
+
+    .cell-btn.checked:hover:not(:disabled) {
+      background: rgba(16, 185, 129, 0.24);
+    }
+
+    .cell-btn.suggested {
+      background: var(--amber-bg);
+      border-color: var(--amber-border);
+      color: #fde68a;
+      font-weight: 700;
+      box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.35);
+      animation: pulse-amber 1.4s ease-in-out infinite;
+    }
+
+    @keyframes pulse-amber {
+      0%, 100% { box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.25); }
+      50% { box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.18); }
+    }
+
+    .cell-check {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
+    .locked-view .cell-btn {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(4px);
+      z-index: 50;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 520px;
+      max-height: 85dvh;
+      background: var(--surface);
+      border: 1px solid var(--border-hover);
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-head h2 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .modal-body {
+      padding: 16px 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .history-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+
+    .history-main {
+      min-width: 0;
+    }
+
+    .history-amt {
+      font-weight: 700;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .history-meta {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+      overflow-wrap: anywhere;
+    }
+
+    .empty-state {
+      text-align: center;
+      color: var(--muted);
+      padding: 28px 12px;
+      font-size: 13px;
+    }
+
+    .setting-block {
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .setting-title {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .setting-desc {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .horizon-options {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .horizon-btn.active {
+      background: var(--accent-bg);
+      border-color: var(--accent-border);
+      color: #6ee7b7;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 20px;
+      transform: translate(-50%, 90px);
+      opacity: 0;
+      background: #1c1c24;
+      border: 1px solid var(--border-hover);
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      z-index: 60;
+      transition: transform 0.22s ease, opacity 0.22s ease;
+      max-width: calc(100vw - 28px);
+    }
+
+    .toast.show {
+      transform: translate(-50%, 0);
+      opacity: 1;
+    }
+
+    .toast-undo {
+      background: none;
+      border: none;
+      color: var(--accent);
+      font-weight: 600;
+      cursor: pointer;
+      padding: 2px 4px;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="app" id="appRoot">
+    <header class="topbar">
+      <div class="brand">
+        <h1>Reto 10 Millones</h1>
+        <p>100 cuadritos de $10.000 a $210.000, sin orden fijo</p>
+      </div>
+      <div class="sync-actions">
+        <div class="pill" id="syncPill">
+          <span class="dot local" id="syncDot"></span>
+          <span id="syncText">Iniciando...</span>
+        </div>
+        <button class="btn btn-sm" id="authBtn" style="display:none;">Entrar con Google</button>
+      </div>
+    </header>
+
+    <div class="banner banner-local" id="localBanner">
+      <span>Modo local activo: el avance se guarda en este navegador. Pega tu <code>FIREBASE_CONFIG</code> en el código para sincronizar PC y celular.</span>
+    </div>
+
+    <div class="banner banner-auth" id="authBanner">
+      <span>Inicia sesión con Google para cargar y sincronizar tu tabla en Firestore.</span>
+      <button class="btn btn-primary btn-sm" id="bannerLoginBtn">Iniciar sesión</button>
+    </div>
+
+    <div class="banner banner-error" id="errorBanner">
+      <span id="errorText"></span>
+    </div>
+
+    <section class="stats">
+      <div class="stat-card">
+        <div class="stat-label">Ahorrado</div>
+        <div class="stat-value accent" id="statSaved">$0</div>
+        <div class="stat-sub">Meta: $10.000.000</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Falta por ahorrar</div>
+        <div class="stat-value" id="statRemaining">$10.000.000</div>
+        <div class="stat-sub" id="statPctSub">0% completado</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Cuadritos marcados</div>
+        <div class="stat-value" id="statCount">0 / 100</div>
+        <div class="stat-sub" id="statRowsDone">0 filas completas</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label" id="statPaceLabel">Promedio (24 quincenas)</div>
+        <div class="stat-value" id="statPace">$416.667</div>
+        <div class="stat-sub" id="statPaceSub">Aprox. 24 quincenas restantes</div>
+      </div>
+    </section>
+
+    <section class="progress-card">
+      <div class="progress-head">
+        <span>Progreso del reto</span>
+        <span class="progress-pct" id="progressPct">0.0%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <div class="milestones">
+        <span>0%</span>
+        <span>25% ($2,5M)</span>
+        <span>50% ($5M)</span>
+        <span>75% ($7,5M)</span>
+        <span>100%</span>
+      </div>
+    </section>
+
+    <section class="calc-card">
+      <div class="calc-row">
+        <div class="input-group">
+          <span class="input-prefix">$</span>
+          <input
+            type="text"
+            inputmode="numeric"
+            class="input input-money"
+            id="calcInput"
+            placeholder="Monto de tu quincena (ej. 500.000)"
+            aria-label="Monto a ahorrar"
+          />
+        </div>
+        <button class="btn btn-primary" id="calcBtn">Sugerir cuadritos</button>
+      </div>
+      <div class="chips">
+        <button class="chip" data-amt="100000">$100.000</button>
+        <button class="chip" data-amt="250000">$250.000</button>
+        <button class="chip" data-amt="420000">$420.000</button>
+        <button class="chip" data-amt="500000">$500.000</button>
+        <button class="chip" data-amt="1000000">$1.000.000</button>
+      </div>
+      <div class="suggestion-box" id="suggestionBox">
+        <div class="suggestion-top">
+          <span class="suggestion-title" id="suggestionTitle">Combinación sugerida</span>
+          <span class="stat-sub" id="suggestionDiff"></span>
+        </div>
+        <div class="suggestion-list" id="suggestionList"></div>
+        <div class="suggestion-actions">
+          <input
+            type="text"
+            class="input note-input"
+            id="suggestionNote"
+            placeholder="Nota opcional (ej. Prima, quincena)"
+            maxlength="60"
+          />
+          <button class="btn btn-amber btn-sm" id="applySuggestionBtn">Marcar estos</button>
+          <button class="btn btn-sm" id="cancelSuggestionBtn">Cancelar</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="toolbar">
+      <div class="toolbar-left">
+        <button class="btn btn-sm" id="toggleCompactBtn">Ver montos cortos</button>
+        <button class="btn btn-sm" id="undoBtn" disabled>Deshacer</button>
+      </div>
+      <div class="toolbar-right">
+        <button class="btn btn-sm" id="historyBtn">Historial</button>
+        <button class="btn btn-sm" id="settingsBtn">Ajustes y respaldo</button>
+      </div>
+    </div>
+
+    <main class="matrix" id="matrixGrid" aria-label="Tabla de ahorro de 100 cuadritos"></main>
+  </div>
+
+  <!-- Modal Historial -->
+  <div class="modal-backdrop" id="historyModal" role="dialog" aria-modal="true" aria-labelledby="historyModalTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="historyModalTitle">Historial de aportes</h2>
+        <button class="btn btn-sm" data-close="historyModal">Cerrar</button>
+      </div>
+      <div class="modal-body" id="historyList"></div>
+    </div>
+  </div>
+
+  <!-- Modal Ajustes -->
+  <div class="modal-backdrop" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="settingsModalTitle">Ajustes y respaldo</h2>
+        <button class="btn btn-sm" data-close="settingsModal">Cerrar</button>
+      </div>
+      <div class="modal-body">
+        <div class="setting-block">
+          <div class="setting-title">Plazo de referencia</div>
+          <p class="setting-desc">Ajusta el cálculo de cuota quincenal promedio.</p>
+          <div class="horizon-options">
+            <button class="btn btn-sm horizon-btn" data-q="24">1 año (24 q.)</button>
+            <button class="btn btn-sm horizon-btn" data-q="48">2 años (48 q.)</button>
+            <button class="btn btn-sm horizon-btn" data-q="72">3 años (72 q.)</button>
+          </div>
+        </div>
+
+        <div class="setting-block">
+          <div class="setting-title">Copia de seguridad JSON</div>
+          <p class="setting-desc">Descarga tus cuadritos e historial o restaura un archivo previo.</p>
+          <div class="horizon-options">
+            <button class="btn btn-sm" id="exportBtn">Exportar JSON</button>
+            <label class="btn btn-sm" style="cursor:pointer;">
+              Importar JSON
+              <input type="file" id="importInput" accept="application/json" hidden />
+            </label>
+          </div>
+        </div>
+
+        <div class="setting-block">
+          <div class="setting-title">Reiniciar tabla</div>
+          <p class="setting-desc">Borra los cuadritos marcados y el historial. Escribe REINICIAR para habilitar el botón.</p>
+          <input type="text" class="input" id="resetConfirmInput" placeholder="Escribe REINICIAR" />
+          <button class="btn btn-danger btn-sm" id="resetBtn" disabled>Borrar todo</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast">
+    <span id="toastText"></span>
+    <button class="toast-undo" id="toastUndoBtn" style="display:none;">Deshacer</button>
+  </div>
+
+  <script type="module">
+    // =========================================================================
+    // CONFIGURACION DE FIREBASE
+    // Reemplaza estos valores por el objeto firebaseConfig de tu proyecto web.
+    // Mientras empiecen por "PEGA_AQUI", la app funciona en modo local.
+    // =========================================================================
+    const FIREBASE_CONFIG = {
+      apiKey: "AIzaSyD1L_p-2RnIirQZgynsnteP-290nb8D5L0",
+      authDomain: "millions-f3407.firebaseapp.com",
+      projectId: "millions-f3407",
+      storageBucket: "millions-f3407.firebasestorage.app",
+      messagingSenderId: "727676033138",
+      appId: "1:727676033138:web:c8eb0c37b9ffbd0e954aeb"
+    };
+
+    const FIRESTORE_COLLECTION = "retos";
+    const FIRESTORE_DOC_ID = "reto_10m";
+    const LOCAL_STORAGE_KEY = "reto_10m_v1_state";
+    const PREFS_KEY = "reto_10m_v1_prefs";
+    const FIREBASE_SDK_VERSION = "10.14.1";
+
+    const ROWS = [10000, 25000, 45000, 60000, 85000, 105000, 130000, 150000, 180000, 210000];
+    const TOTAL_GOAL = ROWS.reduce((acc, v) => acc + v * 10, 0); // 10.000.000
+
+    const isFirebaseConfigured = Boolean(
+      FIREBASE_CONFIG.apiKey &&
+      !FIREBASE_CONFIG.apiKey.startsWith("PEGA_AQUI") &&
+      FIREBASE_CONFIG.projectId &&
+      !FIREBASE_CONFIG.projectId.startsWith("PEGA_AQUI")
+    );
+
+    const state = {
+      checked: {},       // { r0c0: true, ... }
+      history: [],       // [{ id, date, amount, cells, note }]
+      quincenasTotal: 24
+    };
+
+    const prefs = loadPrefs();
+    let suggestion = null;
+    let undoStack = [];
+    let toastTimer = null;
+
+    // Referencias Firebase (solo si se configura)
+    let fb = null;
+    let currentUser = null;
+    let unsubscribeSnapshot = null;
+
+    // Elementos DOM
+    const el = {
+      syncDot: document.getElementById("syncDot"),
+      syncText: document.getElementById("syncText"),
+      authBtn: document.getElementById("authBtn"),
+      localBanner: document.getElementById("localBanner"),
+      authBanner: document.getElementById("authBanner"),
+      bannerLoginBtn: document.getElementById("bannerLoginBtn"),
+      errorBanner: document.getElementById("errorBanner"),
+      errorText: document.getElementById("errorText"),
+      statSaved: document.getElementById("statSaved"),
+      statRemaining: document.getElementById("statRemaining"),
+      statPctSub: document.getElementById("statPctSub"),
+      statCount: document.getElementById("statCount"),
+      statRowsDone: document.getElementById("statRowsDone"),
+      statPaceLabel: document.getElementById("statPaceLabel"),
+      statPace: document.getElementById("statPace"),
+      statPaceSub: document.getElementById("statPaceSub"),
+      progressPct: document.getElementById("progressPct"),
+      progressFill: document.getElementById("progressFill"),
+      calcInput: document.getElementById("calcInput"),
+      calcBtn: document.getElementById("calcBtn"),
+      suggestionBox: document.getElementById("suggestionBox"),
+      suggestionTitle: document.getElementById("suggestionTitle"),
+      suggestionDiff: document.getElementById("suggestionDiff"),
+      suggestionList: document.getElementById("suggestionList"),
+      suggestionNote: document.getElementById("suggestionNote"),
+      applySuggestionBtn: document.getElementById("applySuggestionBtn"),
+      cancelSuggestionBtn: document.getElementById("cancelSuggestionBtn"),
+      toggleCompactBtn: document.getElementById("toggleCompactBtn"),
+      undoBtn: document.getElementById("undoBtn"),
+      historyBtn: document.getElementById("historyBtn"),
+      settingsBtn: document.getElementById("settingsBtn"),
+      matrixGrid: document.getElementById("matrixGrid"),
+      historyModal: document.getElementById("historyModal"),
+      historyList: document.getElementById("historyList"),
+      settingsModal: document.getElementById("settingsModal"),
+      exportBtn: document.getElementById("exportBtn"),
+      importInput: document.getElementById("importInput"),
+      resetConfirmInput: document.getElementById("resetConfirmInput"),
+      resetBtn: document.getElementById("resetBtn"),
+      toast: document.getElementById("toast"),
+      toastText: document.getElementById("toastText"),
+      toastUndoBtn: document.getElementById("toastUndoBtn")
+    };
+
+    const copFormatter = new Intl.NumberFormat("es-CO", {
+      style: "currency",
+      currency: "COP",
+      maximumFractionDigits: 0
+    });
+
+    const numFormatter = new Intl.NumberFormat("es-CO");
+
+    function formatCOP(n) {
+      return copFormatter.format(n).replace(/\s+/g, "");
+    }
+
+    function formatCompact(n) {
+      return `${n / 1000}k`;
+    }
+
+    function parseMoney(str) {
+      const digits = String(str || "").replace(/\D/g, "");
+      return digits ? parseInt(digits, 10) : 0;
+    }
+
+    function cellId(r, c) {
+      return `r${r}c${c}`;
+    }
+
+    function cellValue(id) {
+      const match = /^r(\d)c(\d)$/.exec(id);
+      return match ? ROWS[Number(match[1])] : 0;
+    }
+
+    function loadPrefs() {
+      try {
+        const raw = localStorage.getItem(PREFS_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return { compact: typeof parsed.compact === "boolean" ? parsed.compact : window.innerWidth < 920 };
+        }
+      } catch {}
+      return { compact: window.innerWidth < 920 };
+    }
+
+    function savePrefs() {
+      try {
+        localStorage.setItem(PREFS_KEY, JSON.stringify(prefs));
+      } catch {}
+    }
+
+    function loadLocalState() {
+      try {
+        const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
+        if (!raw) return;
+        const data = JSON.parse(raw);
+        state.checked = sanitizeChecked(data.checked);
+        state.history = Array.isArray(data.history) ? data.history : [];
+        if ([24, 48, 72].includes(data.quincenasTotal)) {
+          state.quincenasTotal = data.quincenasTotal;
+        }
+      } catch {}
+    }
+
+    function saveLocalState() {
+      try {
+        localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(state));
+      } catch {}
+    }
+
+    function sanitizeChecked(obj) {
+      const clean = {};
+      if (!obj || typeof obj !== "object") return clean;
+      for (const [k, v] of Object.entries(obj)) {
+        if (/^r[0-9]c[0-9]$/.test(k) && v === true) {
+          clean[k] = true;
+        }
+      }
+      return clean;
+    }
+
+    function canEdit() {
+      return !isFirebaseConfigured || Boolean(currentUser);
+    }
+
+    function showError(msg) {
+      if (!msg) {
+        el.errorBanner.classList.remove("show");
+        el.errorText.textContent = "";
+        return;
+      }
+      el.errorText.textContent = msg;
+      el.errorBanner.classList.add("show");
+    }
+
+    function setSyncStatus(mode, text) {
+      el.syncDot.className = "dot " + mode;
+      el.syncText.textContent = text;
+    }
+
+    function showToast(text, allowUndo = false) {
+      clearTimeout(toastTimer);
+      el.toastText.textContent = text;
+      el.toastUndoBtn.style.display = allowUndo ? "inline-block" : "none";
+      el.toast.classList.add("show");
+      toastTimer = setTimeout(() => {
+        el.toast.classList.remove("show");
+      }, 4200);
+    }
+
+    function escapeHtml(text) {
+      return String(text)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    // =========================================================================
+    // RENDERIZADO
+    // =========================================================================
+    function computeStats() {
+      let saved = 0;
+      let count = 0;
+      let rowsDone = 0;
+      for (let r = 0; r < ROWS.length; r++) {
+        let rc = 0;
+        for (let c = 0; c < 10; c++) {
+          if (state.checked[cellId(r, c)]) {
+            saved += ROWS[r];
+            count++;
+            rc++;
+          }
+        }
+        if (rc === 10) rowsDone++;
+      }
+      const remaining = Math.max(0, TOTAL_GOAL - saved);
+      const pct = (saved / TOTAL_GOAL) * 100;
+      return { saved, count, rowsDone, remaining, pct };
+    }
+
+    function render() {
+      const { saved, count, rowsDone, remaining, pct } = computeStats();
+      el.statSaved.textContent = formatCOP(saved);
+      el.statRemaining.textContent = formatCOP(remaining);
+      el.statPctSub.textContent = `${pct.toFixed(1)}% completado`;
+      el.statCount.textContent = `${count} / 100`;
+      el.statRowsDone.textContent = rowsDone === 1 ? "1 fila completa" : `${rowsDone} filas completas`;
+
+      const avgQ = Math.round(TOTAL_GOAL / state.quincenasTotal);
+      const leftQ = Math.ceil(remaining / avgQ);
+      el.statPaceLabel.textContent = `Promedio (${state.quincenasTotal} q.)`;
+      el.statPace.textContent = formatCOP(avgQ);
+      el.statPaceSub.textContent = remaining === 0
+        ? "Meta cumplida"
+        : `Aprox. ${leftQ} ${leftQ === 1 ? "quincena restante" : "quincenas restantes"}`;
+
+      el.progressPct.textContent = `${pct.toFixed(1)}%`;
+      el.progressFill.style.width = `${Math.min(100, pct)}%`;
+
+      el.toggleCompactBtn.textContent = prefs.compact ? "Ver montos completos" : "Ver montos cortos";
+      el.undoBtn.disabled = undoStack.length === 0 || !canEdit();
+
+      document.querySelectorAll(".horizon-btn").forEach((btn) => {
+        btn.classList.toggle("active", Number(btn.dataset.q) === state.quincenasTotal);
+      });
+
+      const suggestedSet = new Set(suggestion ? suggestion.allIds : []);
+      el.matrixGrid.classList.toggle("locked-view", !canEdit());
+
+      const checkSvg = '<svg class="cell-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>';
+      const frag = document.createDocumentFragment();
+
+      for (let r = 0; r < ROWS.length; r++) {
+        const val = ROWS[r];
+        let doneInRow = 0;
+        const rowEl = document.createElement("div");
+        rowEl.className = "matrix-row";
+
+        const metaEl = document.createElement("div");
+        metaEl.className = "row-meta";
+
+        const labelEl = document.createElement("div");
+        labelEl.className = "row-label";
+        labelEl.textContent = formatCOP(val);
+
+        const countEl = document.createElement("div");
+        countEl.className = "row-count";
+
+        const cellsWrap = document.createElement("div");
+        cellsWrap.className = "cells-wrap";
+
+        for (let c = 0; c < 10; c++) {
+          const id = cellId(r, c);
+          const isChecked = Boolean(state.checked[id]);
+          const isSuggested = !isChecked && suggestedSet.has(id);
+          if (isChecked) doneInRow++;
+
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "cell-btn";
+          if (isChecked) btn.classList.add("checked");
+          if (isSuggested) btn.classList.add("suggested");
+          btn.disabled = !canEdit();
+          btn.dataset.id = id;
+          btn.setAttribute("aria-pressed", String(isChecked));
+          btn.setAttribute("aria-label", `${formatCOP(val)}, cuadro ${c + 1} de 10${isChecked ? ", marcado" : ""}`);
+
+          const labelTxt = prefs.compact ? formatCompact(val) : formatCOP(val);
+          btn.innerHTML = isChecked ? `${checkSvg}<span>${prefs.compact ? formatCompact(val) : ""}</span>` : labelTxt;
+          btn.addEventListener("click", () => handleCellClick(id));
+          cellsWrap.appendChild(btn);
+        }
+
+        countEl.textContent = `${doneInRow}/10`;
+        if (doneInRow === 10) countEl.classList.add("done");
+
+        metaEl.appendChild(labelEl);
+        metaEl.appendChild(countEl);
+        rowEl.appendChild(metaEl);
+        rowEl.appendChild(cellsWrap);
+        frag.appendChild(rowEl);
+      }
+
+      el.matrixGrid.innerHTML = "";
+      el.matrixGrid.appendChild(frag);
+      renderSuggestion();
+    }
+
+    function renderSuggestion() {
+      if (!suggestion) {
+        el.suggestionBox.classList.remove("show");
+        return;
+      }
+      el.suggestionBox.classList.add("show");
+      el.suggestionTitle.textContent = `${suggestion.allIds.length} ${suggestion.allIds.length === 1 ? "cuadrito suma" : "cuadritos suman"} ${formatCOP(suggestion.total)}`;
+
+      if (suggestion.diff === 0) {
+        el.suggestionDiff.textContent = "Suma exacta";
+      } else if (suggestion.diff > 0) {
+        el.suggestionDiff.textContent = `Faltan ${formatCOP(suggestion.diff)} sin asignar (combinación más cercana abajo)`;
+      } else {
+        el.suggestionDiff.textContent = "";
+      }
+
+      el.suggestionList.innerHTML = suggestion.picks
+        .map((p) => `<span class="suggestion-tag">${p.count} × ${formatCOP(p.value)}</span>`)
+        .join("");
+    }
+
+    function renderHistory() {
+      if (state.history.length === 0) {
+        el.historyList.innerHTML = '<div class="empty-state">Aún no registras aportes. Marca un cuadrito o usa la calculadora para empezar.</div>';
+        return;
+      }
+      const sorted = [...state.history].sort((a, b) => new Date(b.date) - new Date(a.date));
+      el.historyList.innerHTML = sorted.map((entry) => {
+        const dt = new Date(entry.date);
+        const formattedDate = Number.isNaN(dt.getTime())
+          ? ""
+          : dt.toLocaleDateString("es-CO", { day: "2-digit", month: "short", year: "numeric" });
+        const count = Array.isArray(entry.cells) ? entry.cells.length : 1;
+        const note = escapeHtml(entry.note || "Aporte");
+        return `
+          <div class="history-item">
+            <div class="history-main">
+              <div class="history-amt">+${formatCOP(entry.amount)}</div>
+              <div class="history-meta">${note} (${count} ${count === 1 ? "cuadro" : "cuadros"}) · ${formattedDate}</div>
+            </div>
+            <button class="btn btn-sm" data-revert="${escapeHtml(entry.id)}" ${canEdit() ? "" : "disabled"}>Quitar</button>
+          </div>
+        `;
+      }).join("");
+
+      el.historyList.querySelectorAll("[data-revert]").forEach((btn) => {
+        btn.addEventListener("click", () => revertHistoryEntry(btn.dataset.revert));
+      });
+    }
+
+    // =========================================================================
+    // ALGORITMO DE COMBINACION (PROGRAMACION DINAMICA ACOTADA)
+    // Todos los montos son multiplos de 5.000 COP.
+    // =========================================================================
+    function findBestCombination(targetAmount) {
+      const UNIT = 5000;
+      const targetUnits = Math.floor(targetAmount / UNIT);
+      if (targetUnits <= 0) return null;
+
+      const avail = ROWS.map((val, r) => {
+        const ids = [];
+        for (let c = 0; c < 10; c++) {
+          const id = cellId(r, c);
+          if (!state.checked[id]) ids.push(id);
+        }
+        return { rowIndex: r, value: val, weight: val / UNIT, ids };
+      });
+
+      const maxAvailUnits = avail.reduce((sum, item) => sum + item.ids.length * item.weight, 0);
+      const cap = Math.min(targetUnits, maxAvailUnits);
+      if (cap <= 0) return null;
+
+      const INF = 1e9;
+      const dp = new Int32Array(cap + 1).fill(INF);
+      dp[0] = 0;
+      const choice = Array.from({ length: avail.length }, () => new Uint8Array(cap + 1));
+
+      for (let i = 0; i < avail.length; i++) {
+        const { weight, ids } = avail[i];
+        const maxCount = ids.length;
+        if (maxCount === 0) continue;
+        const prev = dp.slice();
+
+        for (let s = 0; s <= cap; s++) {
+          if (prev[s] === INF) continue;
+          for (let k = 1; k <= maxCount; k++) {
+            const ns = s + k * weight;
+            if (ns > cap) break;
+            const cand = prev[s] + k;
+            if (cand < dp[ns]) {
+              dp[ns] = cand;
+              choice[i][ns] = k;
+            }
+          }
+        }
+      }
+
+      let bestUnits = cap;
+      while (bestUnits > 0 && dp[bestUnits] === INF) bestUnits--;
+      if (bestUnits === 0) return null;
+
+      const picks = [];
+      const allIds = [];
+      let rem = bestUnits;
+      for (let i = avail.length - 1; i >= 0; i--) {
+        const k = choice[i][rem];
+        if (k > 0) {
+          const { weight, value, ids } = avail[i];
+          const chosenIds = ids.slice(0, k);
+          picks.push({ rowIndex: i, value, count: k, ids: chosenIds });
+          allIds.push(...chosenIds);
+          rem -= k * weight;
+        }
+      }
+
+      picks.reverse();
+      const total = bestUnits * UNIT;
+      return { picks, allIds, total, diff: targetAmount - total };
+    }
+
+    // =========================================================================
+    // ACCIONES DE USUARIO Y PERSISTENCIA
+    // =========================================================================
+    async function persistChanges({ addIds = [], removeIds = [], addHistory = null, removeHistoryId = null, overwrite = false }) {
+      if (!isFirebaseConfigured || !fb || !currentUser) {
+        saveLocalState();
+        return;
+      }
+
+      const ref = fb.doc(fb.db, FIRESTORE_COLLECTION, FIRESTORE_DOC_ID);
+      try {
+        if (overwrite) {
+          await fb.setDoc(ref, {
+            checked: state.checked,
+            history: state.history,
+            quincenasTotal: state.quincenasTotal,
+            updatedAt: fb.serverTimestamp()
+          });
+          return;
+        }
+
+        const checkedPatch = {};
+        for (const id of addIds) checkedPatch[id] = true;
+        for (const id of removeIds) checkedPatch[id] = fb.deleteField();
+
+        const payload = {
+          quincenasTotal: state.quincenasTotal,
+          updatedAt: fb.serverTimestamp()
+        };
+
+        if (Object.keys(checkedPatch).length > 0) {
+          payload.checked = checkedPatch;
+        }
+
+        if (addHistory) {
+          payload.history = fb.arrayUnion(addHistory);
+        } else if (removeHistoryId) {
+          payload.history = state.history;
+        }
+
+        await fb.setDoc(ref, payload, { merge: true });
+        showError("");
+      } catch (err) {
+        console.error(err);
+        showError("No se pudo guardar en Firestore. Revisa tu conexión o las reglas de seguridad.");
+      }
+    }
+
+    function pushUndo(action) {
+      undoStack.push(action);
+      if (undoStack.length > 10) undoStack.shift();
+    }
+
+    async function handleCellClick(id) {
+      if (!canEdit()) {
+        showToast("Inicia sesión con Google para editar tu tabla.");
+        return;
+      }
+      suggestion = null;
+      const val = cellValue(id);
+
+      if (state.checked[id]) {
+        delete state.checked[id];
+        pushUndo({ kind: "restore-cell", id, val });
+        render();
+        showToast(`Desmarcado ${formatCOP(val)}`, true);
+        await persistChanges({ removeIds: [id] });
+      } else {
+        const entry = {
+          id: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+          date: new Date().toISOString(),
+          amount: val,
+          cells: [id],
+          note: "Aporte individual"
+        };
+        state.checked[id] = true;
+        state.history.push(entry);
+        pushUndo({ kind: "undo-add", ids: [id], historyId: entry.id, amount: val });
+        render();
+        showToast(`Marcado ${formatCOP(val)}`, true);
+        await persistChanges({ addIds: [id], addHistory: entry });
+      }
+    }
+
+    async function applySuggestion() {
+      if (!suggestion || !canEdit()) return;
+      const { allIds, total } = suggestion;
+      const note = el.suggestionNote.value.trim() || "Aporte quincena";
+      const entry = {
+        id: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        date: new Date().toISOString(),
+        amount: total,
+        cells: [...allIds],
+        note
+      };
+
+      for (const id of allIds) state.checked[id] = true;
+      state.history.push(entry);
+      pushUndo({ kind: "undo-add", ids: [...allIds], historyId: entry.id, amount: total });
+
+      suggestion = null;
+      el.suggestionNote.value = "";
+      el.calcInput.value = "";
+      render();
+      showToast(`Marcados ${allIds.length} cuadritos (${formatCOP(total)})`, true);
+      await persistChanges({ addIds: allIds, addHistory: entry });
+    }
+
+    async function undoLast() {
+      if (undoStack.length === 0 || !canEdit()) return;
+      const action = undoStack.pop();
+
+      if (action.kind === "undo-add") {
+        for (const id of action.ids) delete state.checked[id];
+        state.history = state.history.filter((h) => h.id !== action.historyId);
+        render();
+        showToast(`Revertido ${formatCOP(action.amount)}`);
+        await persistChanges({ removeIds: action.ids, removeHistoryId: action.historyId });
+      } else if (action.kind === "restore-cell") {
+        state.checked[action.id] = true;
+        render();
+        showToast(`Restaurado ${formatCOP(action.val)}`);
+        await persistChanges({ addIds: [action.id] });
+      }
+    }
+
+    async function revertHistoryEntry(entryId) {
+      if (!canEdit()) return;
+      const target = state.history.find((h) => h.id === entryId);
+      if (!target) return;
+      const cells = Array.isArray(target.cells) ? target.cells : [];
+      for (const id of cells) delete state.checked[id];
+      state.history = state.history.filter((h) => h.id !== entryId);
+      render();
+      renderHistory();
+      showToast(`Aporte de ${formatCOP(target.amount)} eliminado`);
+      await persistChanges({ removeIds: cells, removeHistoryId: entryId });
+    }
+
+    function runCalculator() {
+      const amount = parseMoney(el.calcInput.value);
+      if (amount < 10000) {
+        suggestion = null;
+        render();
+        showToast("Escribe un monto de al menos $10.000.");
+        return;
+      }
+      const res = findBestCombination(amount);
+      if (!res) {
+        suggestion = null;
+        render();
+        showToast("No quedan cuadritos disponibles para ese monto.");
+        return;
+      }
+      suggestion = res;
+      render();
+      el.suggestionBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function exportBackup() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `reto-10m-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Respaldo descargado.");
+    }
+
+    async function importBackup(file) {
+      if (!file || !canEdit()) return;
+      try {
+        const text = await file.text();
+        const data = JSON.parse(text);
+        state.checked = sanitizeChecked(data.checked);
+        state.history = Array.isArray(data.history) ? data.history : [];
+        if ([24, 48, 72].includes(data.quincenasTotal)) {
+          state.quincenasTotal = data.quincenasTotal;
+        }
+        suggestion = null;
+        undoStack = [];
+        render();
+        el.settingsModal.classList.remove("open");
+        showToast("Respaldo importado.");
+        await persistChanges({ overwrite: true });
+      } catch {
+        showToast("El archivo JSON no es válido.");
+      }
+    }
+
+    // =========================================================================
+    // FIREBASE INIT
+    // =========================================================================
+    async function initFirebase() {
+      el.localBanner.classList.remove("show");
+      setSyncStatus("", "Conectando...");
+
+      try {
+        const [appMod, authMod, fsMod] = await Promise.all([
+          import(`https://www.gstatic.com/firebasejs/${FIREBASE_SDK_VERSION}/firebase-app.js`),
+          import(`https://www.gstatic.com/firebasejs/${FIREBASE_SDK_VERSION}/firebase-auth.js`),
+          import(`https://www.gstatic.com/firebasejs/${FIREBASE_SDK_VERSION}/firebase-firestore.js`)
+        ]);
+
+        const app = appMod.initializeApp(FIREBASE_CONFIG);
+        const auth = authMod.getAuth(app);
+        const db = fsMod.getFirestore(app);
+        const provider = new authMod.GoogleAuthProvider();
+
+        fb = {
+          auth,
+          db,
+          provider,
+          signInWithPopup: authMod.signInWithPopup,
+          signOut: authMod.signOut,
+          doc: fsMod.doc,
+          setDoc: fsMod.setDoc,
+          onSnapshot: fsMod.onSnapshot,
+          deleteField: fsMod.deleteField,
+          arrayUnion: fsMod.arrayUnion,
+          serverTimestamp: fsMod.serverTimestamp
+        };
+
+        el.authBtn.style.display = "inline-flex";
+
+        authMod.onAuthStateChanged(auth, (user) => {
+          currentUser = user;
+          if (unsubscribeSnapshot) {
+            unsubscribeSnapshot();
+            unsubscribeSnapshot = null;
+          }
+
+          if (!user) {
+            state.checked = {};
+            state.history = [];
+            suggestion = null;
+            undoStack = [];
+            el.authBtn.textContent = "Entrar con Google";
+            el.authBanner.classList.add("show");
+            setSyncStatus("", "Sin sesión");
+            showError("");
+            render();
+            return;
+          }
+
+          el.authBtn.textContent = "Salir";
+          el.authBanner.classList.remove("show");
+          setSyncStatus("live", "Sincronizando...");
+
+          const ref = fb.doc(fb.db, FIRESTORE_COLLECTION, FIRESTORE_DOC_ID);
+          unsubscribeSnapshot = fb.onSnapshot(
+            ref,
+            (snap) => {
+              showError("");
+              if (snap.exists()) {
+                const data = snap.data();
+                state.checked = sanitizeChecked(data.checked);
+                state.history = Array.isArray(data.history) ? data.history : [];
+                if ([24, 48, 72].includes(data.quincenasTotal)) {
+                  state.quincenasTotal = data.quincenasTotal;
+                }
+              } else {
+                state.checked = {};
+                state.history = [];
+              }
+              setSyncStatus("live", "En la nube");
+              render();
+              if (el.historyModal.classList.contains("open")) renderHistory();
+            },
+            (err) => {
+              console.error(err);
+              setSyncStatus("error", "Sin permiso");
+              showError(
+                err.code === "permission-denied"
+                  ? `La cuenta ${user.email} no tiene permiso en las reglas de Firestore.`
+                  : "Error leyendo Firestore. Revisa tu conexión."
+              );
+            }
+          );
+        });
+      } catch (err) {
+        console.error(err);
+        setSyncStatus("error", "Error de red");
+        showError("No se pudo cargar Firebase. Verifica tu conexión a internet.");
+      }
+    }
+
+    async function handleAuthButton() {
+      if (!fb) return;
+      try {
+        if (currentUser) {
+          await fb.signOut(fb.auth);
+        } else {
+          await fb.signInWithPopup(fb.auth, fb.provider);
+        }
+      } catch (err) {
+        if (err.code !== "auth/popup-closed-by-user") {
+          showError(`Error al iniciar sesión (${err.code}). Revisa los dominios autorizados en Firebase.`);
+        }
+      }
+    }
+
+    // =========================================================================
+    // EVENTOS
+    // =========================================================================
+    el.authBtn.addEventListener("click", handleAuthButton);
+    el.bannerLoginBtn.addEventListener("click", handleAuthButton);
+
+    el.calcInput.addEventListener("input", () => {
+      const val = parseMoney(el.calcInput.value);
+      el.calcInput.value = val ? numFormatter.format(val) : "";
+    });
+
+    el.calcInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") runCalculator();
+    });
+
+    el.calcBtn.addEventListener("click", runCalculator);
+
+    document.querySelectorAll(".chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        el.calcInput.value = numFormatter.format(Number(chip.dataset.amt));
+        runCalculator();
+      });
+    });
+
+    el.applySuggestionBtn.addEventListener("click", applySuggestion);
+    el.cancelSuggestionBtn.addEventListener("click", () => {
+      suggestion = null;
+      render();
+    });
+
+    el.toggleCompactBtn.addEventListener("click", () => {
+      prefs.compact = !prefs.compact;
+      savePrefs();
+      render();
+    });
+
+    el.undoBtn.addEventListener("click", undoLast);
+    el.toastUndoBtn.addEventListener("click", () => {
+      el.toast.classList.remove("show");
+      undoLast();
+    });
+
+    el.historyBtn.addEventListener("click", () => {
+      renderHistory();
+      el.historyModal.classList.add("open");
+    });
+
+    el.settingsBtn.addEventListener("click", () => {
+      el.resetConfirmInput.value = "";
+      el.resetBtn.disabled = true;
+      el.settingsModal.classList.add("open");
+    });
+
+    document.querySelectorAll("[data-close]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.getElementById(btn.dataset.close).classList.remove("open");
+      });
+    });
+
+    document.querySelectorAll(".modal-backdrop").forEach((backdrop) => {
+      backdrop.addEventListener("click", (e) => {
+        if (e.target === backdrop) backdrop.classList.remove("open");
+      });
+    });
+
+    document.querySelectorAll(".horizon-btn").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        state.quincenasTotal = Number(btn.dataset.q);
+        render();
+        await persistChanges({});
+      });
+    });
+
+    el.exportBtn.addEventListener("click", exportBackup);
+    el.importInput.addEventListener("change", (e) => {
+      importBackup(e.target.files[0]);
+      e.target.value = "";
+    });
+
+    el.resetConfirmInput.addEventListener("input", () => {
+      el.resetBtn.disabled = el.resetConfirmInput.value.trim().toUpperCase() !== "REINICIAR" || !canEdit();
+    });
+
+    el.resetBtn.addEventListener("click", async () => {
+      state.checked = {};
+      state.history = [];
+      suggestion = null;
+      undoStack = [];
+      el.settingsModal.classList.remove("open");
+      render();
+      showToast("Tabla reiniciada.");
+      await persistChanges({ overwrite: true });
+    });
+
+    // Arranque
+    if (isFirebaseConfigured) {
+      render();
+      initFirebase();
+    } else {
+      loadLocalState();
+      el.localBanner.classList.add("show");
+      setSyncStatus("local", "Modo local");
+      render();
+    }
+  </script>
+</body>
+</html>
